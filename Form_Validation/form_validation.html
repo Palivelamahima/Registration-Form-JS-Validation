@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Styled Contact Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://i.postimg.cc/K8gGVpvv/Screenshot-18-6-2025-131217-stock-adobe-com.jpg') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.1); 
+      backdrop-filter: blur(14px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-radius: 20px;
+      padding: 30px 40px;
+      margin-left: 620px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      animation: glow 2.5s ease-in-out infinite alternate;
+    }
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 20px;
+    }
+    label {
+      color: #f0f0f0;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #ffffff;
+      box-shadow: inset 0 0 5px rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+    input[type="text"]::placeholder,
+    input[type="email"]::placeholder,
+    input[type="tel"]::placeholder,
+    input[type="password"]::placeholder,
+    textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    } 
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    input[type="password"]:focus,
+    select:focus,
+    textarea:focus {
+      border: 1px solid #00f2fe;
+      outline: none;
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.7);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    input[type="radio"],
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(0, 242, 254, 0.6);
+      border-radius: 50%; /* circle for radio */
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.3s ease;
+      margin-right: 8px;
+    }
+    input[type="checkbox"] {
+      border-radius: 4px; /* square for checkbox */
+    }
+    input[type="radio"]:checked::before,
+    input[type="checkbox"]:checked::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 8px;
+      height: 8px;
+      background: #00f2fe;
+      border-radius: 50%;
+    }
+    input[type="checkbox"]:checked::before {
+      top: 2px;
+      left: 2px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+    input[type="radio"]:hover,
+    input[type="checkbox"]:hover,
+    input[type="radio"]:focus,
+    input[type="checkbox"]:focus {
+      box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+      outline: none;
+    }
+    input, textarea, select {
+      transition: all 0.3s ease;
+    }
+    select,
+    textarea {
+      background: rgba(255, 255, 255, 0.05);
+      color: rgb(212, 208, 208);
+    }
+    select option {
+      background-color: rgba(255, 255, 255, 0.05); /* background for dropdown list */
+      color: #100b0b;            /* text inside dropdown */
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group-inline {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .form-group-inline label {
+      margin-right: 10px;
+      white-space: nowrap;
+    }
+    input[type="submit"] {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+    input[type="submit"]:hover {
+      box-shadow: 0 0 16px rgba(79, 172, 254, 0.8);
+      transform: scale(1.02);
+    }
+    @media (max-width: 600px) {
+      .form-container {
+        padding: 20px;
+      }
+      .form-group-inline {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+    #successModal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      backdrop-filter: blur(4px); /* Adds a frosted glass effect */
+    }
+    #successModal.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #modalContent {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      max-width: 350px;
+      width: 90%;
+      transform: translateY(-30px);
+      transition: transform 0.4s ease;
+    }
+    #successModal.show #modalContent {
+      transform: translateY(0);
+    }
+    #modalContent h3 {
+      margin-top: 0;
+      color: #28a745;
+      font-weight: 700;
+    }
+    #modalContent p {
+      color:#333;
+    }
+    #closeModalBtn {
+      margin-top: 20px;
+      background-color: #4facfe;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    #closeModalBtn:hover {
+      background-color: #00c6ff;
+      box-shadow: 0 4px 12px rgba(0, 198, 255, 0.6)
+    }
+    .error-message {
+      color: #00f2fe; 
+      font-size: 0.9em;
+      margin-top: -10px;
+      display: block;
+    }
+    @keyframes glow {
+      0% {
+        box-shadow: 0 0 8px 2px rgba(79, 172, 254, 0.4);
+        border-color: rgba(79, 172, 254, 0.6);
+      }
+      100% {
+        box-shadow: 0 0 20px 6px rgba(79, 172, 254, 1);
+        border-color: rgba(79, 172, 254, 1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Contact Us</h2>
+    <p style="text-align: center; color: #666; margin-bottom: 25px;">
+      Please fill out the form below and we’ll get back to you shortly.
+    </p>
+    <form id="contactForm" action="https://getform.io/f/bjjomjkb" method="POST" onsubmit="return validateInputs();">
+      <div class="form-group">
+        <label for="name">Full Name: *</label>
+        <input type="text" id="name" name="name" required onchange="validateName()" />
+        <small class="error-message"></small>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address: *</label>
+        <input type="email" id="email" name="email" required onchange="validateEmail()" />
+        <small class="error-message"></small>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number: *</label>
+        <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="e.g. 9876543210" onchange="validatePhone()" />
+        <small class="error-message"></small>
+      </div>
+      <div class="form-group">
+        <label for="password">Password: *</label>
+        <input type="password" id="password" name="password" required onchange="validatePassword()" />
+        <small class="error-message"></small>
+      </div>
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password: *</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" required onchange="validateConfirmPassword()" />
+        <small class="error-message"></small>
+      </div>
+      <div class="form-group">
+        <label>Gender:</label>
+        <div class="form-group-inline">
+          <label><input type="radio" name="gender" value="Male" required /> Male</label>
+          <label><input type="radio" name="gender" value="Female" /> Female</label>
+          <label><input type="radio" name="gender" value="Other" /> Other</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="country">Choose your country:</label>
+        <select id="country" name="country" required>
+          <option value="">Select</option>
+          <option value="India">India</option>
+          <option value="USA">USA</option>
+          <option value="UK">UK</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <input type="hidden" name="_redirect" value="https://example.com/thank-you.html" />
+      <input type="submit" value="Submit" />
+      <div id="form-message" style="text-align: center; margin-top: 15px; font-weight: bold;"></div>
+    </form>
+    <div id="successModal">
+      <div id="modalContent">
+        <h3>✅ Message Sent!</h3>
+        <p>Thank you for contacting us. We’ll get back to you shortly.</p>
+        <button id="closeModalBtn">Close</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("contactForm");
+      const messageBox = document.getElementById("form-message");
+      const submitBtn = form.querySelector('input[type="submit"]');
+      const modal = document.getElementById("successModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+    
+      function validateName() {
+        const name = document.getElementById("name").value.trim();
+        const error = document.getElementById("name").nextElementSibling;
+        if (name.length < 5) {
+          error.textContent = "Name must be at least 5 characters long.";
+          return false;
+        } else {
+          error.textContent = "";
+          return true;
+        }
+      }
+      function validateEmail() {
+        const email = document.getElementById("email").value.trim();
+        const error = document.getElementById("email").nextElementSibling;
+        if (!email.includes("@")) {
+          error.textContent = "Please enter a correct email.";
+          return false;
+        } else {
+          error.textContent = "";
+          return true;
+        }
+      }
+      function validatePhone() {
+        const phone = document.getElementById("phone").value.trim();
+        const error = document.getElementById("phone").nextElementSibling;
+        if (phone === "1234567890" || phone.length !== 10 || isNaN(phone)) {
+          error.textContent = "Invalid phone number.";
+          return false;
+        } else {
+          error.textContent = "";
+          return true;
+        }
+      }
+      function validatePassword() {
+        const password = document.getElementById("password").value;
+        const name = document.getElementById("name").value;
+        const error = document.getElementById("password").nextElementSibling;
+
+        const hasUppercase = /[A-Z]/.test(password);
+        const hasLowercase = /[a-z]/.test(password);
+        const hasNumber = /[0-9]/.test(password);
+        const hasSpecialChar = /[^A-Za-z0-9]/.test(password);
+
+        if (
+          password.length < 8 ||
+          password.toLowerCase() === "password" ||
+          password.toLowerCase() === name.toLowerCase() ||
+          !hasUppercase || !hasLowercase || !hasNumber || !hasSpecialChar
+        ) {
+          error.innerHTML = `
+            Password must meet the following criteria:<br>
+            • At least 8 characters long<br>
+            • Not 'password' or your name<br>
+            • Contains at least one uppercase letter<br>
+            • Contains at least one lowercase letter<br>
+            • Contains at least one number<br>
+            • Contains at least one special character (e.g., @, #, $)
+          `;
+          return false;
+        } else {
+          error.textContent = "";
+          return true;
+        }
+      }
+      function validateConfirmPassword() {
+        const password = document.getElementById("password").value;
+        const confirm = document.getElementById("confirmPassword").value;
+        const error = document.getElementById("confirmPassword").nextElementSibling;
+
+        if (password !== confirm) {
+          error.textContent = "Passwords do not match.";
+          return false;
+        } else {
+          error.textContent = "";
+          return true;
+        }
+      }
+      function validateInputs() {
+        const isNameValid = validateName();
+        const isEmailValid = validateEmail();
+        const isPhoneValid = validatePhone();
+        const isPasswordValid = validatePassword();
+        const isConfirmValid = validateConfirmPassword();
+
+        return isNameValid && isEmailValid && isPhoneValid && isPasswordValid && isConfirmValid;
+      }
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+       
+        if (!validateInputs()) return;
+
+        messageBox.textContent = "";
+        submitBtn.disabled = true;
+        submitBtn.value = "Submitting...";
+
+        fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        })
+          .then((response) => {
+            submitBtn.disabled = false;
+            submitBtn.value = "Submit";
+            if (response.ok) {
+              form.reset();
+              showModal();
+            } else {
+              messageBox.style.color = "red";
+              messageBox.textContent = "❌ Oops! Something went wrong. Please try again.";
+            }
+          })
+          .catch((error) => {
+            submitBtn.disabled = false;
+            submitBtn.value = "Submit";
+            messageBox.style.color = "red";
+            messageBox.textContent = "❌ An error occurred while submitting the form.";
+            console.error(error);
+          });
+      });
+      closeModalBtn.addEventListener("click", function () {
+        modal.classList.remove("show");
+      });
+      function showModal() {
+        modal.classList.add("show");
+        setTimeout(() => {
+          modal.classList.remove("show");
+        }, 6000);
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+
+
